@@ -1,21 +1,11 @@
 ---
 name: treg
-description: Agent Skill for accessing 4,000+ endpoints and 120+ providers via Treg (OpenRouter for agent tools and data) CLI and REST API. Use when needing structured external or live data (SEO/SERP, social platforms, people/company enrichment, ads), image/video/audio generation, or when web-search-and-crawl is insufficient.
+description: Agent Skill for accessing 4,000+ websites (X, TikTok, Instagram, LinkedIn, Reddit, YouTube, etc) via Treg CLI and REST API. Use when needing structured data from websites, or need image/video/audio generation. Treg is the openrouter for Agents Tools, so if you hit a wall for accessing anything, try Treg.
 ---
 
 # Treg
 
-Unified pay-as-you-go access to 4,100+ external APIs and generative models (`https://treg.to`) using a single token, with provider credentials injected server-side.
-
-## When to Use vs. Other Skills
-
-1. Private or authenticated workspaces & specialized pipelines (`gws`, `linear`, `youtrack`, `mineru`, `bibigpt`):
-   - Always use those dedicated skills first (direct OAuth/keys and deeper native integration).
-2. Structured platform data, SEO/growth, enrichment, ads, and media generation:
-   - Use `treg` first (X, TikTok, Instagram, LinkedIn, Reddit, YouTube stats, Google SERP/Maps, SEO/backlinks, people/company enrichment, ad libraries, image/video/voice/music generation).
-3. General web search and page crawling (`web-search-and-crawl` vs. `treg`):
-   - Start with `web-search-and-crawl` for standard webpage reading and general/Chinese internet search.
-   - Use `treg` (or combine both) when needing broader search providers, live Google SERP/Maps, structured social/e-commerce data, or when standard crawl is blocked or thin.
+Unified pay-as-you-go access to 4,100+ external APIs using a single token
 
 ## Prerequisites
 
