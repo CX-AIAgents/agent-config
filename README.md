@@ -12,6 +12,7 @@ Supporting:
 1. Codex CLI
 2. Pi Coding Agent
 3. DeepSeek Harness
+4. Antigravity CLI
 
 ## Tasks
 

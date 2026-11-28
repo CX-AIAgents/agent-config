@@ -14,7 +14,7 @@ else
 fi
 
 # Create target parent dirs
-mkdir -p ~/.pi/agent ~/.agents ~/.claude ~/.codex
+mkdir -p ~/.pi/agent ~/.agents ~/.claude ~/.codex ~/.gemini/config
 
 # Push a source file or directory to a destination.
 push_item() {
@@ -36,6 +36,7 @@ push_item() {
 push_item skills ~/.agents/skills
 push_item prompts/AGENTS.md ~/.agents/AGENTS.md
 push_item prompts/AGENTS.md ~/.codex/AGENTS.md
+push_item prompts/AGENTS.md ~/.gemini/config/AGENTS.md
 push_item prompts/AGENTS.md ~/.pi/agent/AGENTS.md
 
 echo "Push complete."
@@ -72,6 +73,7 @@ create_link() {
 
 create_link "$HOME/.agents" ".agents"
 create_link "$HOME/.codex" ".codex"
+create_link "$HOME/.gemini" ".gemini"
 create_link "$HOME/.pi" ".pi"
 create_link "$HOME/.dsh" ".dsh"
 create_link "$HOME/.config/mise/config.toml" "mise_config.toml"
