@@ -22,26 +22,27 @@ Resolve the `orca-ide` or `orca` executable from `ORCA_CLI_COMMAND` when set, ot
 
 ## Usage
 
-Fetch the version-matched Orca orchestration guide once per session and follow it (replace `ORCA` in the guide with your resolved executable):
+Fetch the version-matched Orca orchestration guide and follow it (replace `ORCA` in the guide with your resolved executable):
 
 ```sh
+# Load --help message
+"${ORCA_CLI_COMMAND:-orca-ide}" orchestration --help
+"${ORCA_CLI_COMMAND:-orca-ide}" orchestration <command> --help
+
+# Load skills and reference
 "${ORCA_CLI_COMMAND:-orca-ide}" skills get orchestration
-```
-
-Load bundled references on demand when a situation in the guide calls for one:
-
-```sh
 "${ORCA_CLI_COMMAND:-orca-ide}" skills get orchestration --references
 "${ORCA_CLI_COMMAND:-orca-ide}" skills get orchestration --reference <name>
 ```
 
 On Windows PowerShell, use `$env:ORCA_CLI_COMMAND` (or `orca-ide`) instead of `"${ORCA_CLI_COMMAND:-orca-ide}"`.
 
-The `orca-ide` CLI also exposes other functions beyond orchestration (such as worktrees, terminals, agents, and handoffs) that you can explore via `--help`:
+The `orca-ide` CLI also exposes other functions beyond orchestration (such as worktrees, terminals, agents, and handoffs) that you can explore via `--help` and `skills`:
 
 ```sh
 "${ORCA_CLI_COMMAND:-orca-ide}" --help
 "${ORCA_CLI_COMMAND:-orca-ide}" <command> --help
+"${ORCA_CLI_COMMAND:-orca-ide}" skills lists
 ```
 
 ## Safety Rules
