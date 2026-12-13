@@ -18,7 +18,7 @@ Only use this skill when running under Orca. Check whether any of these environm
 
 If none are set, do not use this skill and fall back to `orchestration-strategy` and `cli-subagent`.
 
-Resolve the `orca-ide` or `orca` executable from `ORCA_CLI_COMMAND` when set, otherwise use `orca-ide` from `$PATH`.
+Resolve the `orca-ide` or `orca` executable from `ORCA_CLI_COMMAND` when set, otherwise use `orca-ide` or `orca` from `$PATH`.
 
 ## Usage
 
@@ -35,14 +35,14 @@ Fetch the version-matched Orca orchestration guide and follow it (replace `ORCA`
 "${ORCA_CLI_COMMAND:-orca-ide}" skills get orchestration --reference <name>
 ```
 
-On Windows PowerShell, use `$env:ORCA_CLI_COMMAND` (or `orca-ide`) instead of `"${ORCA_CLI_COMMAND:-orca-ide}"`.
+On Windows PowerShell, use `$env:ORCA_CLI_COMMAND` instead of `"${ORCA_CLI_COMMAND:-orca-ide}"`.
 
 The `orca-ide` CLI also exposes other functions beyond orchestration (such as worktrees, terminals, agents, and handoffs) that you can explore via `--help` and `skills`:
 
 ```sh
 "${ORCA_CLI_COMMAND:-orca-ide}" --help
 "${ORCA_CLI_COMMAND:-orca-ide}" <command> --help
-"${ORCA_CLI_COMMAND:-orca-ide}" skills lists
+"${ORCA_CLI_COMMAND:-orca-ide}" skills list
 ```
 
 ## Safety Rules
