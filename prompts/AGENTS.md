@@ -57,7 +57,7 @@ You can always list tools/apps installed by those package managers to know what 
 - `uv` (where `python` is not available, use `uv run <command>` instead)
 - `node`, `pnpm` (prefer this over `npm`), `bun`
 - `java`
-- `rg`
+- `gcc`, `g++`, `make`, `gdb`, `ninja` and other C/C++ toolchains
 - `yq`
 - `lsd`
   - `lsd --depth <depth> --tree` to visualize directory structure that obey `.gitignore`
