@@ -1,6 +1,6 @@
 ---
 name: orca-ide
-description: Agent Skill for the orca-ide CLI (worktrees, terminals, agent orchestration, handoffs, browser, computer use, and other Orca runtime capabilities). Always load this if any ORCA_* env var (such as ORCA_CLI_COMMAND) is set. Or use it when you need any Orca runtime capabilities mentioned
+description: Agent Skill for the orca-ide CLI (worktrees, terminals, agent orchestration, handoffs, browser, computer use, and other Orca runtime capabilities). Always load this if any ORCA_* env var (such as ORCA_CLI_COMMAND) is set, or use it when you need any of the mentioned Orca runtime capabilities.
 ---
 
 # Orca IDE CLI
