@@ -1,6 +1,6 @@
 ---
 name: orca-ide
-description: Agent Skill for the orca-ide CLI (worktrees, terminals, agent orchestration, handoffs, browser, computer use, and other Orca runtime capabilities). Load this skill NOW whenever running under Orca, detected by checking if any ORCA_* env var (such as ORCA_CLI_COMMAND) is set. Otherwise, use it when you want to use any of the Orca runtime capabilities mentioned
+description: Agent Skill for the orca-ide CLI (worktrees, terminals, agent orchestration, handoffs, browser, computer use, and other Orca runtime capabilities). Always load this if any ORCA_* env var (such as ORCA_CLI_COMMAND) is set. Or use it when you need any Orca runtime capabilities mentioned
 ---
 
 # Orca IDE CLI
@@ -15,14 +15,14 @@ On Windows PowerShell, use `$env:ORCA_CLI_COMMAND` instead of `"${ORCA_CLI_COMMA
 
 ## Usage
 
-Immediately after loading this skill, you MUST run both `--help` and `skills list` to discover all commands and version-matched skill guides available in the current Orca runtime:
+Immediately after loading this skill, you MUST run both `--help` and `skills list` to discover all commands and skill guides available in Orca:
 
 ```sh
 "${ORCA_CLI_COMMAND:-orca-ide}" --help
 "${ORCA_CLI_COMMAND:-orca-ide}" skills list
 ```
 
-Then, based on the task, read the relevant bundled skill guide, its references, and command-specific `--help` before running Orca commands (replace any `ORCA` placeholder in bundled guides with your resolved executable):
+Then, based on the task, read the relevant bundled skill guide, its references, and command-specific `--help` before running Orca commands:
 
 ```sh
 # Read a specific bundled skill guide and its references

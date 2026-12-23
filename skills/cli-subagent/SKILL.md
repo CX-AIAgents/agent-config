@@ -1,13 +1,17 @@
 ---
 name: cli-subagent
-description: Agent Skill for spawning a subagent via CLI (Codex, Antigravity, or Pi). Use when you need to spawn a subagent. Do not use when running under Orca (use orca-ide instead).
+description: Agent Skill for spawning subagent or performing agent orchestration, or agent swarms. Use when you need to spawn subagents, or orchestration.
 ---
 
 # CLI Subagent
 
-If running under Orca (any `ORCA_*` env var such as `ORCA_CLI_COMMAND` is set), ignore this skill and use the `orca-ide` skill instead.
+First, check if Orca is available, by checking if either is true:
+1. any `ORCA_*` env var such as `ORCA_CLI_COMMAND` is set
+2. the Orca CLI is available (`orca-ide` on linux, `orca` on other OS, is available)
 
-Spawn a subagent using Codex CLI (`codex`), Antigravity CLI (`agy`), or Pi Coding Agent (`pi`).
+Then stop using this skill and use `orca-ide` skill instead of spawning new agent or performing agent orchestration.
+
+Otherwise, continue this skill for spawn subagents just using Codex CLI (`codex`), Antigravity CLI (`agy`), or Pi Coding Agent (`pi`).
 
 ## Prerequisites
 
