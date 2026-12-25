@@ -5,7 +5,14 @@ description: Agent Skill for searching past chat history and memory across diffe
 
 # Deja Vu
 
-Local cross-agent chat history search and memory recall across different AI agents (Pi, Codex, DeepSeek Harness, etc.).
+First, check if Orca is available:
+
+1. Any `ORCA_*` env var (such as `ORCA_CLI_COMMAND`) is set.
+2. The Orca CLI (`orca-ide` on Linux, `orca` on other OSes) is available.
+
+If either is true, use the `orca-ide` skill first to search for chat history.
+
+Then continue with this skill for local cross-agent chat history search and memory recall across different AI agents (Pi, Codex, DeepSeek Harness, etc.).
 
 ## Prerequisites
 
