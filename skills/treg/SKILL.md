@@ -1,6 +1,6 @@
 ---
 name: treg
-description: Agent Skill for accessing 4,000+ websites (X, TikTok, Instagram, LinkedIn, Reddit, YouTube, etc) via Treg CLI and REST API. Use when needing structured data from websites, or need image/video/audio generation. Treg is the openrouter for Agents Tools, so if you hit a wall for accessing anything, try Treg.
+description: Agent Skill for accessing 4,000+ websites (X, TikTok, Instagram, LinkedIn, Reddit, YouTube, etc), performing web search and crawl, check videos, or generating image/video/audio/contents, via Treg CLI and REST API. Use when needing structured data from websites, or need image/video/audio/contents generation. Also use it when you can't access a website or service.
 ---
 
 # Treg
@@ -9,24 +9,24 @@ Unified pay-as-you-go access to 4,100+ external APIs using a single token
 
 ## Prerequisites
 
-1. Prefer `treg` CLI in `$PATH` (always prefix with `TREG_TELEMETRY=0`); otherwise fall back to REST API (`curl`).
+1. Prefer `treg` CLI in `$PATH` (prefer to prefix with `TREG_TELEMETRY=0`); otherwise fall back to REST API (`curl`).
 2. Requires `TREG_TOKEN` env var or `~/.treg/config.json`. If missing, ask the user for `TREG_TOKEN` or to run `treg login`.
 3. Check balance before metered calls:
 
    ```sh
-   TREG_TELEMETRY=0 treg balance --json | jq '{balance_usd, in_flight_micro}'
+   treg balance --json | jq '{balance_usd, in_flight_micro}'
    ```
 
 ## Usage
 
 ### CLI
 
-Run `TREG_TELEMETRY=0 treg <command> --help` for full flags.
+Run `treg <command> --help` for full flags.
 
 ```sh
-TREG_TELEMETRY=0 treg catalog search "<job>"
-TREG_TELEMETRY=0 treg catalog get <endpoint_id>   # shows params, price, reliability, and ready call command
-TREG_TELEMETRY=0 treg call <endpoint_id> --query key=value --header "X-Treg-Route-Max-Cost: 0.05"
+treg catalog search "<job>"
+treg catalog get <endpoint_id>   # shows params, price, reliability, and ready call command
+treg call <endpoint_id> --query key=value --header "X-Treg-Route-Max-Cost: 0.05"
 ```
 
 ### REST API Fallback
@@ -51,7 +51,7 @@ Use `openapi-inspection` on `https://treg.to/openapi.json`, or call directly wit
     2. Any generative media task (`video-gen`, `image-gen`, `voice-gen`, `music-gen`)
     3. Any batch/loop over multiple inputs that the expected total cost > $0.05 USD (state expected total cost)
     4. Any non-read-only operation (posting, mutating external resources, or changing team settings)
-- Always report the settled cost after metered calls (`treg` stderr or `X-Treg-Cost-Micro`, where 1,000,000 micro-USD = $1.00).
+- Report the settled cost after metered calls if the cost > `$0.10` (`treg` stderr or `X-Treg-Cost-Micro`, where 1,000,000 micro-USD = $1.00).
 - Never retry a provider `4xx` (except `429`) on another provider; on timeouts, retry with the same `Idempotency-Key`.
 - Never expose `TREG_TOKEN` or `~/.treg/config.json`.
 - Never run `treg skill bootstrap`, `treg mcp install`, or `treg onboard` (if triggered, delete any generated skill/MCP files immediately).

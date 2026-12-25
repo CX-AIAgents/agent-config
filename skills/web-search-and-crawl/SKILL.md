@@ -5,26 +5,25 @@ description: Agent Skill for web search and crawl. Use when you want to search t
 
 # Web Search and Crawl
 
-This is a combination of 3 skills:
+This is a combination of following skills:
 
 - [`exa`](./exa/SKILL.md)
-- [`jina`](./jina/SKILL.md)
+- [`treg`](../treg/SKILL.md)
 - [`bocha`](./bocha/SKILL.md)
 - [`deepseek-search-and-crawl`](./deepseek-search-and-crawl/SKILL.md)
 
-When to use which:
+## When to use which:
 
-- `exa` for:
-  - Default choice for web search
-  - Can also do web crawl
-- `jina` for:
-  - Default choice for web crawl
-  - Can also do web search
-- `bocha` for:
-  - For searching contents likely from Chinese Internet (xiaohongshu, bilibili, weibo, etc.)
-- `deepseek-search-and-crawl` for:
-  - Another search and crawl option for Chinese Internet
-  - If `bocha` failed to find, try this one. Likewise, if `deepseek-search-and-crawl` failed to find, try `bocha`.
-  - Is also the only crawl option for Chinese Internet.
+For web searching, use both `exa` and `treg` for web search. They provides great results
 
-Otherwise, consider `treg` or `use-browser` skill.
+For crawling, you need to find the suitable tool in `treg`, then perform webpage crawling
+
+Chinese specific: for any topic in Chinese, or related to China, or the contents are likely in China internet, use `deepseek-search-and-crawl` and `bocha` first, then also find suitable tool in `treg` to cross check.
+
+And don't forget to search for videos like TikTok, Youtube, Bilibili, and etc, as sometime contents may not be available in text, `treg` can help you.
+
+And when searching internet, people's opinion and throught in communities and formns are also valuable. So try search on Reddits, Zhihu, X (Twitter), Xiaohongshu, Tieba, and etc site via `treg`.
+
+## Note
+
+- In above section, when saying "and", you must use both to cross check
